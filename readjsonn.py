@@ -16,6 +16,7 @@ new = {
 config.append(new)
 
 with open("not.json","w" ) as file:
+    
     json.dump(config,file)
     print("se escribio en el archivo")
 #if(user == config['usuario']):
