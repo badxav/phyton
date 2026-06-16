@@ -65,24 +65,33 @@ for i in range (config['intentos']):
                         
                 if (opcion == 'B' or opcion == 'b'):
                     ingresos = input ('Cuantas ganancias quieres ingresar?')
+                    datos2 = list()
 
                     for i in range(int(ingresos)):
-                        bono = input('ingresa el ingreso '+ str(i+1) +': ')
-                        desc = input('Concepto: ')
+                        item = {
+                            'bono' : input('ingresa el ingreso '+ str(i+1) +': '),
+                            'desc' : input('Concepto: ')
+                            }
+                        datos2.append(item)
+                
             
-                        acumulador += int(bono) #acumulador+=i\acumulador= acumulador + int(i)
-                        config['saldo']= +int(bono)
-                        with open("data.json", "r") as file:
-                            json.dump(config, file)
-                        print('Se actualizó el saldo en data.json')
-                        print('haz ganado' ,bono)
-                        with open('crea.json', 'w') as file:
-                         fkfkdfk = json.load(file)
-                        gastos = {
-                            'gasto': int(bono),
-                            'descripcion': desc,
-                            'tipo' : '+'
-                        }
+                        acumulador += float(item['bono']) #acumulador+=i\acumulador= acumulador + int(i)
+                    if(acumulador>=0):
+                        config['saldo']+= float(acumulador)
+                        with open("crea.json", "r") as file:
+                            registro2 = json.load(file)
+                        for i in datos2:
+                            registro2.append(i)
+                        with open ('crea.json','w') as file:
+                            json.dump (registro2, file)
+
+                            print('Se actualizó el saldo en data.json')
+                            print('haz ganado' , acumulador)
+                            with open ('data.json', 'w') as file:
+                                json.dump (config, file)
+                    else:
+                        print ('signo incorrecto')
+
                 if (opcion == 'C' or opcion == 'c'):
                     with open("data.json","r") as file:
                         config = json.load(file)
